@@ -2,6 +2,11 @@
   "AGENTS.md": 1700,
   "Docs/AGENTS.md": 1900,
   "Docs/defensive-patterns/README.md": 620,
+  "Docs/defensive-patterns/general.md": 4700,
   "Docs/postmortem/README.md": 580,
-  ".agents/notes/README.md": 3400
+  "Docs/项目简介.md": 2400,
+  ".agents/notes/README.md": 3400,
+  ".agents/notes/AGENTS.md": 200,
+  ".agents/notes/archived/AGENTS.md": 220,
+  ".agents/notes/implemented/AGENTS.md": 250
 }

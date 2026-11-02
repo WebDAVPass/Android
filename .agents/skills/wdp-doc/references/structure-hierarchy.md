@@ -28,13 +28,14 @@
 
 1. YAML 元数据。
 2. H1 标题。
-3. `## Summary`：三到五句解释性文字，说明读者能做什么或观察到什么、为何在意、主要运行模型，以及最重要的边界。
-4. `## Table of Contents`：指向本页各 H2 的链接；保持导航性而非描述性。
-5. 稳定内容，按从面向用户的使用到面向开发者的设计与操作细节排序。
-6. 可选的 `## Further Exploration`，给出面向新人的相邻主题链接。
-7. 末尾的 `## Dev Note`，用于非权威的活跃工作上下文。
+3. 页面之间的导航条。
+4. `## Summary`：三到五句解释性文字，说明读者能做什么或观察到什么、为何在意、主要运行模型，以及最重要的边界。英文包 README 的 Summary 保持在门禁规定的 100 词以内。
+5. `## Table of Contents`：指向本页各 H2 的链接；保持导航性而非描述性。
+6. 稳定内容，按从面向用户的使用到面向开发者的设计与操作细节排序。
+7. 可选的 `## Further Exploration`，给出面向新人的相邻主题链接。
+8. 末尾的 `## Dev Note`，用于非权威的活跃工作上下文。
 
-不要为机器自有小文件、生成片段，或由已执行解析器定义另一种头部的格式强加 Summary 与 Table of Contents 包装。把例外写进格式所有者，而不是产出非法输出。Agent Note 与事故复盘保留其仓库定义的骨架。
+不要为机器自有小文件、生成片段，或由已执行解析器定义另一种头部的格式强加 Summary 与 Table of Contents 包装。把例外写进格式所有者，而不是产出非法输出。包 README 门禁要求 `Model Experience` 与 `Known Limitations and Deferred Work` 作为最后两个 H2：把 `Further Exploration` 放在它们之前，并以 limitations 那个 H2 内部的 `### Dev Note` 结尾。
 
 <a id="section-progression"></a>
 
@@ -58,17 +59,24 @@
 
 ## 文档层级
 
-模块契约说明放在对应模块源码旁或其 `AGENTS.md`；跨模块 Markdown 按受众与学习意图组织，而不是把无关页面平摊在 `Docs/` 下。
+包契约用包内 README，并放在源码旁边。跨包 Markdown 按受众与学习意图组织，而不是把无关页面平摊在 `docs/` 下。
 
 ```text
-Docs/
-  AGENTS.md              文档标准
-  项目简介.md            项目结构总览
-  defensive-patterns/    评审强制的规则页
-  postmortem/            事故复盘
+docs/
+  learn/
+    overview/
+    cordis/
+    practices/
+  user/
+  developer/
+    discussion/
+  scratch/
+  subsystems/
 ```
 
-把这张表当作目标地图，而非随手大规模搬迁的许可。一次搬一个连贯主题，原子地修好所有入站链接，并让平行的页面保持扁平。
+把这张表当作目标地图，而非随手大规模搬迁的许可。一次搬一个连贯主题，原子地修好所有入站链接与网站映射，保留公开路由或别名，并让 `subsystems/` 保持扁平，因为其页面在逻辑上平行。
+
+`docs/scratch/` 存放受版本跟踪、会过期但仍须跨越交接存活的讨论。每个 scratch 页面写明其所有者、创建日期、过期时间与晋升目标。一次性的本地笔记依旧被忽略且不提交。
 
 <a id="small-rule-files"></a>
 

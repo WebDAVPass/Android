@@ -202,4 +202,4 @@
 
 **平衡：** “Provider selection is cached for the plugin lifetime; installing or repairing a provider requires reload.” 把普通清理留在其 TODO 或 Agent Note 中。
 
-保留影响使用或安全维护的缺口与非显然约束。README 不是积压清单的倾倒场。
+保留影响使用或安全维护的缺口与非显然约束。包 README 不是积压清单的倾倒场。

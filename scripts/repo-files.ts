@@ -11,19 +11,6 @@ export interface RepoFile {
   real: string
 }
 
-/**
- * 按行切分文本，兼容 LF 与 CRLF。
- *
- * 仓库存储 LF、各平台检出为 CRLF（见 .gitattributes），门禁读到的源文件可能是任一种。
- * 按 '\n' 直接切分会给每行末尾留下 '\r'，使逐行精确比较与行首正则全部失配。
- *
- * @param source - 待切分的文本。
- * @returns 不含行尾符的逐行数组。
- */
-export function splitLines(source: string): string[] {
-  return source.split(/\r?\n/)
-}
-
 /** 规范化之前的一条遍历器匹配。 */
 interface GlobMatch {
   /** 相对仓库的斜杠路径。 */
@@ -48,9 +35,29 @@ export function isArchivedAgentNotePath(path: string): boolean {
 }
 
 /**
+ * 按行切分文本，兼容 LF 与 CRLF。
+ *
+ * 同一份文件在不同平台检出时的行尾不同，门禁读到的源可能是任一种。按 `'\n'` 直接
+ * 切分会给每行末尾留下 `'\r'`，使逐行精确比较与行首正则全部失配——空行判定、
+ * `Status:` 行匹配这类规则会整体失效。
+ * @param source - 待切分的文本。
+ * @returns 不含行尾符的逐行数组。
+ */
+export function splitLines(source: string): string[] {
+  return source.split(/\r?\n/)
+}
+
+/**
  * 判断模式段是否匹配一个目录或文件名。支持段内的 `*`、`?`，并遵循 node
  * glob 的 `dot: false`：首字符为通配符的段不匹配点开头的名字。`**` 由
  * 遍历器整体处理，不进入此函数。
+ *
+ * 匹配忽略大小写：同一份模式要在 Windows 与 Linux 上扫到同一批文件，而目录
+ * 与文件的实际大小写随检出平台与历史重命名而变（例如 `docs/` 在磁盘上是
+ * `Docs/`）。区分大小写会让同一份配置在两种平台上覆盖不同的语料。
+ *
+ * 这份宽容只管「扫哪些文件」，不管链接能否解析：链接目标由 `verify-md-links`
+ * 逐段核对实际名字的大小写，写错的链接不会因为本函数而通过。
  */
 function segmentMatches(pattern: string, name: string): boolean {
   if (name.startsWith('.') && (pattern.startsWith('*') || pattern.startsWith('?'))) return false
@@ -60,8 +67,6 @@ function segmentMatches(pattern: string, name: string): boolean {
     else if (character === '?') expression += '.'
     else expression += character.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   }
-  // 段名比较忽略大小写：目录名存在大小写变体（如 Docs），模式是手工维护的；
-  // 逐字节比较会让整棵子树在大小写不敏感的文件系统上被静默跳过。
   return new RegExp(`^${expression}$`, 'i').test(name)
 }
 
@@ -276,7 +281,7 @@ export function findReferenceViolations(
   const file = relative(root, absPath).split(sep).join('/')
   const out: ReferenceViolation[] = []
   const source = readFileSync(absPath, 'utf8')
-  const lines = source.split('\n')
+  const lines = splitLines(source)
   const excluded = excludedRange?.(file, source)
   for (let i = 0; i < lines.length; i++) {
     if (excluded !== undefined && i >= excluded[0] && i < excluded[1]) continue
