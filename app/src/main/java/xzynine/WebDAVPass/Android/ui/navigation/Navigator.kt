@@ -23,6 +23,19 @@ fun NavBackStack.pop() {
     removeLastOrNull()
 }
 
+/**
+ * 出栈；栈底时执行 [onAtRoot]。
+ *
+ * 根页的页面内返回统一交给 [onAtRoot]（回到主页 tab），避免弹出后留下空栈渲染空白内容。
+ */
+fun NavBackStack.popOrAtRoot(onAtRoot: () -> Unit) {
+    if (size > 1) {
+        removeLastOrNull()
+    } else {
+        onAtRoot()
+    }
+}
+
 val LocalNavigator =
     staticCompositionLocalOf<NavBackStack> {
         error("LocalNavigator not provided")

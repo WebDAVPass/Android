@@ -14,6 +14,8 @@ import top.yukonga.miuix.kmp.icon.extended.ListView
 import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.icon.extended.Recent
 import top.yukonga.miuix.kmp.icon.extended.Settings
+import xzynine.WebDAVPass.Android.ui.navigation.Route
+import xzynine.WebDAVPass.Android.ui.viewmodel.PasswordListMode
 
 /**
  * 分类导航项定义
@@ -28,6 +30,37 @@ enum class CategoryNavigationItem(
     RECENT_DELETED("最近删除", MiuixIcons.Delete),
     SETTINGS("设置", MiuixIcons.Settings),
 }
+
+/**
+ * 由当前路由推导侧边栏选中项，横屏导航栏高亮与页面内容同源。
+ *
+ * 设置及其全部二级子页归入 [CategoryNavigationItem.SETTINGS]；[Route.Home] 与「全部密码」同页，
+ * 详情页与欢迎/锁定页返回 null（详情页沿用栈中下一条路由的选中项）。
+ */
+fun categoryNavigationItemOf(route: Route?): CategoryNavigationItem? =
+    when (route) {
+        Route.Home -> CategoryNavigationItem.ALL_PASSWORDS
+        is Route.PasswordList ->
+            if (route.listMode == PasswordListMode.RECENT_DELETED) {
+                CategoryNavigationItem.RECENT_DELETED
+            } else {
+                CategoryNavigationItem.ALL_PASSWORDS
+            }
+        Route.TokenList -> CategoryNavigationItem.TOKENS
+        Route.SecurityCheck -> CategoryNavigationItem.SECURITY
+        Route.Settings,
+        Route.DatabaseSettings,
+        Route.GeneralSettings,
+        Route.SecuritySettings,
+        Route.BackupSettings,
+        Route.About,
+        -> CategoryNavigationItem.SETTINGS
+        Route.Welcome,
+        Route.Locked,
+        is Route.PasswordEntryDetail,
+        null,
+        -> null
+    }
 
 /**
  * 横屏侧边导航栏

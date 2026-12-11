@@ -70,6 +70,7 @@ fun PortraitMainNavigation(
             currentLibrary = currentLibrary,
             showWelcome = showWelcome,
             showCloudBindingDialog = showCloudBindingDialog,
+            onRootBack = { backStack.replaceAll(listOf(Route.Home)) },
         )
         entry<Route.Welcome> {
             WelcomeScreen(

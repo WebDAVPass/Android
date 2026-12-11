@@ -30,7 +30,7 @@ import xzynine.WebDAVPass.Android.ui.Screen.SecuritySettingsContent
 import xzynine.WebDAVPass.Android.ui.Screen.SettingsScreen
 import xzynine.WebDAVPass.Android.ui.Screen.TokenListScreen
 import xzynine.WebDAVPass.Android.ui.navigation.Route
-import xzynine.WebDAVPass.Android.ui.navigation.pop
+import xzynine.WebDAVPass.Android.ui.navigation.popOrAtRoot
 import xzynine.WebDAVPass.Android.ui.navigation.push
 import xzynine.WebDAVPass.Android.ui.navigation.replaceAll
 import xzynine.WebDAVPass.Android.ui.viewmodel.TokenViewModel
@@ -77,6 +77,7 @@ fun NavEntryBuilder.addCommonMainEntries(
     currentLibrary: LibraryContext?,
     showWelcome: MutableState<Boolean>,
     showCloudBindingDialog: MutableState<Boolean>,
+    onRootBack: () -> Unit,
 ) {
     entry<Route.SecurityCheck> {
         LibraryLockGuard(backStack = backStack, tokenViewModel = tokenViewModel, showWelcome = showWelcome)
@@ -85,7 +86,7 @@ fun NavEntryBuilder.addCommonMainEntries(
             SecurityCheckScreen(
                 tokenViewModel = tokenViewModel,
                 onNavigateBack = {
-                    backStack.pop()
+                    backStack.popOrAtRoot(onRootBack)
                 },
                 onEntryClick = { entryId ->
                     backStack.push(Route.PasswordEntryDetail(entryId))
@@ -117,7 +118,7 @@ fun NavEntryBuilder.addCommonMainEntries(
                     backStack.push(Route.DatabaseSettings)
                 },
                 onNavigateBack = {
-                    backStack.pop()
+                    backStack.popOrAtRoot(onRootBack)
                 },
             )
             MiuixPopupHost()
@@ -130,7 +131,7 @@ fun NavEntryBuilder.addCommonMainEntries(
             FillerSettingsContent(
                 viewModel = tokenViewModel,
                 onNavigateBack = {
-                    backStack.pop()
+                    backStack.popOrAtRoot(onRootBack)
                 },
             )
             MiuixPopupHost()
@@ -143,7 +144,7 @@ fun NavEntryBuilder.addCommonMainEntries(
             SecuritySettingsContent(
                 viewModel = tokenViewModel,
                 onNavigateBack = {
-                    backStack.pop()
+                    backStack.popOrAtRoot(onRootBack)
                 },
             )
             MiuixPopupHost()
@@ -164,7 +165,7 @@ fun NavEntryBuilder.addCommonMainEntries(
                     }
                 },
                 onNavigateBack = {
-                    backStack.pop()
+                    backStack.popOrAtRoot(onRootBack)
                 },
             )
             MiuixPopupHost()
@@ -177,7 +178,7 @@ fun NavEntryBuilder.addCommonMainEntries(
             DatabaseSettingsScreen(
                 viewModel = tokenViewModel,
                 onNavigateBack = {
-                    backStack.pop()
+                    backStack.popOrAtRoot(onRootBack)
                 },
             )
             MiuixPopupHost()
@@ -187,7 +188,7 @@ fun NavEntryBuilder.addCommonMainEntries(
         Box(modifier = Modifier.fillMaxSize()) {
             AboutScreen(
                 onNavigateBack = {
-                    backStack.pop()
+                    backStack.popOrAtRoot(onRootBack)
                 },
             )
             MiuixPopupHost()
@@ -204,7 +205,7 @@ fun NavEntryBuilder.addCommonMainEntries(
                         title = "令牌列表",
                         navigationIcon = {
                             IconButton(onClick = {
-                                backStack.pop()
+                                backStack.popOrAtRoot(onRootBack)
                             }) {
                                 Icon(
                                     imageVector = MiuixIcons.Back,

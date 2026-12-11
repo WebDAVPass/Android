@@ -21,7 +21,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -198,8 +197,7 @@ fun MainScreen() {
     val isWideScreen = configuration.screenWidthDp >= 600
     val isLandscapeWideScreen = isLandscape && isWideScreen
 
-    // 横屏模式下的导航状态（rememberSaveable：配置变更/进程重建后与 backStack 保持一致）
-    var selectedNavIndex by rememberSaveable { mutableIntStateOf(0) }
+    // 横屏右侧详情选中的条目（rememberSaveable：配置变更/进程重建后与 backStack 保持一致）
     var selectedEntryId by rememberSaveable { mutableStateOf<Long?>(null) }
 
     // 初始路由：存在已记录的库文件 → 锁定页（解锁目标为上次库）；否则欢迎页。
@@ -214,42 +212,52 @@ fun MainScreen() {
         }
     val backStack = rememberNavBackStack<Route>(startRoute)
 
-    // 横屏模式下导航项选择处理
+    // 横屏导航项选择：各 tab 一律以单页栈替换，切换后栈底返回走「回主页 tab」而非退出应用
     val handleNavigationItemSelected =
         remember(tokenViewModel, backStack) {
             { item: CategoryNavigationItem ->
                 selectedEntryId = null
                 when (item) {
-                    CategoryNavigationItem.ALL_PASSWORDS -> {
-                        selectedNavIndex = 0
+                    CategoryNavigationItem.ALL_PASSWORDS ->
                         backStack.replaceAll(listOf(Route.PasswordList(PasswordListMode.ALL_PASSWORDS)))
-                    }
-                    CategoryNavigationItem.TOKENS -> {
-                        selectedNavIndex = 1
+                    CategoryNavigationItem.TOKENS ->
                         backStack.replaceAll(listOf(Route.TokenList))
-                    }
-                    CategoryNavigationItem.SECURITY -> {
-                        selectedNavIndex = 2
+                    CategoryNavigationItem.SECURITY ->
                         backStack.replaceAll(listOf(Route.SecurityCheck))
-                    }
-                    CategoryNavigationItem.RECENT_DELETED -> {
-                        selectedNavIndex = 3
+                    CategoryNavigationItem.RECENT_DELETED ->
                         backStack.replaceAll(listOf(Route.PasswordList(PasswordListMode.RECENT_DELETED)))
-                    }
-                    CategoryNavigationItem.SETTINGS -> {
-                        selectedNavIndex = 4
+                    CategoryNavigationItem.SETTINGS ->
                         backStack.replaceAll(listOf(Route.Settings))
-                    }
                 }
             }
         }
+
+    // 返回主页 tab：横屏回「全部密码」页签（与侧边栏其余 tab 同一路径），竖屏回主页卡片折页
+    val navigateHomeTab: () -> Unit =
+        remember(backStack, isLandscapeWideScreen) {
+            {
+                if (isLandscapeWideScreen) {
+                    handleNavigationItemSelected(CategoryNavigationItem.ALL_PASSWORDS)
+                } else {
+                    backStack.replaceAll(listOf(Route.Home))
+                }
+            }
+        }
+    // 栈顶已是当前布局的主页 tab：此时栈底返回才触发双击退出
+    val isAtHomeTab: (Route?) -> Boolean = { route ->
+        if (isLandscapeWideScreen) {
+            route is Route.PasswordList && route.listMode == PasswordListMode.ALL_PASSWORDS
+        } else {
+            route is Route.Home
+        }
+    }
 
     var lastExitPressTime by remember { mutableLongStateOf(0L) }
 
     CompositionLocalProvider(LocalNavigator provides backStack) {
         // 栈底返回拦截（NavDisplay 对栈底返回事件不消费，会直接传给系统导致退出）：
-        // 竖屏卡片主页 / 横屏密码列表 tab 且右侧详情为空 → 双击返回才退出；
-        // 其余栈底页面（横屏 tab 切换用 replaceAll 遗留的单页栈）→ 先回主页/tab。
+        // 栈顶为任一非主页 tab（横屏的单页 tab 栈）→ 先回主页 tab；
+        // 已在主页 tab 且横屏右侧详情为空 → 双击返回才退出。
         BackHandler(
             enabled =
                 backStack.size == 1 &&
@@ -258,15 +266,11 @@ fun MainScreen() {
                     !showScanBottomSheet.value &&
                     !showCloudBindingDialog.value,
         ) {
-            val top = backStack.lastOrNull()
             if (selectedEntryId != null) {
                 selectedEntryId = null
                 return@BackHandler
             }
-            val atMainPage =
-                top is Route.Home ||
-                    (top is Route.PasswordList && top.listMode == PasswordListMode.ALL_PASSWORDS)
-            if (atMainPage) {
+            if (isAtHomeTab(backStack.lastOrNull() as? Route)) {
                 val now = SystemClock.uptimeMillis()
                 if (now - lastExitPressTime < EXIT_BACK_THRESHOLD_MS) {
                     (context as? Activity)?.finish()
@@ -274,10 +278,8 @@ fun MainScreen() {
                     lastExitPressTime = now
                     ToastUtils.showShortToast(context, "再次返回以退出")
                 }
-            } else if (isLandscapeWideScreen) {
-                handleNavigationItemSelected(CategoryNavigationItem.ALL_PASSWORDS)
             } else {
-                backStack.replaceAll(listOf(Route.Home))
+                navigateHomeTab()
             }
         }
         // 全局触摸监听：任何触摸操作都重置无操作超时计时
@@ -306,8 +308,8 @@ fun MainScreen() {
                     backStack = backStack,
                     tokenViewModel = tokenViewModel,
                     currentLibrary = currentLibrary,
-                    selectedNavIndex = selectedNavIndex,
                     onNavigationItemSelected = handleNavigationItemSelected,
+                    onRootBack = navigateHomeTab,
                     railExpanded = configuration.screenWidthDp >= 1200,
                     selectedEntryId = selectedEntryId,
                     onSelectedEntryIdChange = { selectedEntryId = it },

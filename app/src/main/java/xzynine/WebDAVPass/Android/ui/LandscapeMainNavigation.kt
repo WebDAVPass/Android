@@ -30,6 +30,7 @@ import xzynine.WebDAVPass.Android.data.LibraryContext
 import xzynine.WebDAVPass.Android.ui.component.AppNavigationRail
 import xzynine.WebDAVPass.Android.ui.component.CategoryNavigationItem
 import xzynine.WebDAVPass.Android.ui.component.LandscapePasswordPanes
+import xzynine.WebDAVPass.Android.ui.component.categoryNavigationItemOf
 import xzynine.WebDAVPass.Android.ui.navigation.Route
 import xzynine.WebDAVPass.Android.ui.navigation.pop
 import xzynine.WebDAVPass.Android.ui.viewmodel.PasswordListMode
@@ -40,8 +41,8 @@ fun LandscapeMainNavigation(
     backStack: NavBackStack,
     tokenViewModel: TokenViewModel,
     currentLibrary: LibraryContext?,
-    selectedNavIndex: Int,
     onNavigationItemSelected: (CategoryNavigationItem) -> Unit,
+    onRootBack: () -> Unit,
     railExpanded: Boolean,
     selectedEntryId: Long?,
     onSelectedEntryIdChange: (Long?) -> Unit,
@@ -49,10 +50,25 @@ fun LandscapeMainNavigation(
     showCloudBindingDialog: MutableState<Boolean>,
     showScanBottomSheet: MutableState<Boolean>,
 ) {
+    // 选中项由返回栈顶路由推导：设置页及其子页都归入设置项，避免高亮与实际页面脱节
+    val selectedItem =
+        backStack
+            .asReversed()
+            .firstNotNullOfOrNull { route -> categoryNavigationItemOf(route as? Route) }
+    // 无可映射路由（欢迎/锁定页）时 -1，导航栏不显示选中项
+    val selectedIndex = CategoryNavigationItem.entries.indexOf(selectedItem)
+    // 详情路由不带分类，中间列表沿用进入详情前侧边栏选中的分类
+    val detailListMode =
+        if (selectedItem == CategoryNavigationItem.RECENT_DELETED) {
+            PasswordListMode.RECENT_DELETED
+        } else {
+            PasswordListMode.ALL_PASSWORDS
+        }
+
     Row(modifier = Modifier.fillMaxSize()) {
         // 左侧导航栏（顶部为库名，不占内容区高度；设置为第五个导航项）
         AppNavigationRail(
-            selectedIndex = selectedNavIndex,
+            selectedIndex = selectedIndex,
             onItemSelected = onNavigationItemSelected,
             expanded = railExpanded,
             header = {
@@ -101,7 +117,7 @@ fun LandscapeMainNavigation(
                     if (backStack.size > 1) {
                         backStack.pop()
                     }
-                    // 栈底返回（回密码列表 tab/双击退出）由 MainScreen 的 BackHandler 统一处理
+                    // 栈底返回（回主页 tab/双击退出）由 MainScreen 的 BackHandler 统一处理
                 },
             ) {
                 // 欢迎页/锁定页在横屏下由 PortraitMainNavigation 渲染（MainScreen 路由分流），
@@ -112,6 +128,7 @@ fun LandscapeMainNavigation(
                     currentLibrary = currentLibrary,
                     showWelcome = showWelcome,
                     showCloudBindingDialog = showCloudBindingDialog,
+                    onRootBack = onRootBack,
                 )
                 entry<Route.Home> {
                     LibraryLockGuard(backStack = backStack, tokenViewModel = tokenViewModel, showWelcome = showWelcome)
@@ -195,26 +212,15 @@ fun LandscapeMainNavigation(
                     val entryId = key.entryId
                     LibraryLockGuard(backStack = backStack, tokenViewModel = tokenViewModel, showWelcome = showWelcome)
 
-                    // 横屏详情：中间列表跟随导航栏分类，右侧显示详情
-                    LaunchedEffect(selectedNavIndex) {
-                        val mode =
-                            if (selectedNavIndex == 3) {
-                                PasswordListMode.RECENT_DELETED
-                            } else {
-                                PasswordListMode.ALL_PASSWORDS
-                            }
-                        tokenViewModel.passwordViewModel.setPasswordListMode(mode, refreshNow = true)
+                    // 横屏详情：中间列表跟随侧边栏选中项，右侧显示详情
+                    LaunchedEffect(selectedItem) {
+                        tokenViewModel.passwordViewModel.setPasswordListMode(detailListMode, refreshNow = true)
                     }
 
                     Box(modifier = Modifier.fillMaxSize()) {
                         LandscapePasswordPanes(
                             tokenViewModel = tokenViewModel,
-                            listMode =
-                                if (selectedNavIndex == 3) {
-                                    PasswordListMode.RECENT_DELETED
-                                } else {
-                                    PasswordListMode.ALL_PASSWORDS
-                                },
+                            listMode = detailListMode,
                             selectedEntryId = selectedEntryId ?: entryId,
                             onEntryClick = { clickedEntryId ->
                                 onSelectedEntryIdChange(clickedEntryId)
