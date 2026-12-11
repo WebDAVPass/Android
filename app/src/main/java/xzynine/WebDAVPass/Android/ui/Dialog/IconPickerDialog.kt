@@ -30,11 +30,11 @@ import androidx.compose.ui.unit.dp
 import com.kunzisoft.keepass.icon.IconPack
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzylib.base.util.ToastUtils
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
 import xzynine.WebDAVPass.Android.ui.component.EntryIcon
 import xzynine.WebDAVPass.Android.ui.component.buildBrandIconBytes
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.util.BoundedIo
 import xzynine.WebDAVPass.Android.util.FileSizeLimits
 
@@ -98,7 +98,7 @@ fun IconPickerDialog(
             }
         }
 
-    WindowDialog(
+    AppDialog(
         title = "选择图标",
         show = show,
         onDismissRequest = onDismiss,

@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.sp
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
 import xzynine.WebDAVPass.Android.ui.Screen.openUrl
+import xzynine.WebDAVPass.Android.ui.glass.AppBottomSheet
 
 /**
  * 本项目使用的外部开源代码信息。
@@ -102,7 +102,7 @@ fun OpenSourceDrawer(
     onDismiss: () -> Unit,
     context: Context,
 ) {
-    WindowBottomSheet(
+    AppBottomSheet(
         show = show,
         title = "开源代码",
         onDismissRequest = onDismiss,

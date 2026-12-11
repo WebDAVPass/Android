@@ -31,7 +31,6 @@ import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzylib.base.util.Logger
 import xzylib.base.util.ToastUtils
 import xzynine.WebDAVPass.Android.data.LibraryContext
@@ -42,6 +41,7 @@ import xzynine.WebDAVPass.Android.ui.component.WebDavFileBrowserDialog
 import xzynine.WebDAVPass.Android.ui.component.buildFileUrl
 import xzynine.WebDAVPass.Android.ui.component.normalizeServerRootUrl
 import xzynine.WebDAVPass.Android.ui.component.rememberLocalNetworkPermissionGate
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.ui.viewmodel.TokenViewModel
 
 /**
@@ -303,7 +303,7 @@ fun CloudLibraryDialog(
 
     // 打开浏览器时隐藏配置弹窗，避免窗口层叠；关闭浏览器后恢复
     if (!showBrowser) {
-        WindowDialog(
+        AppDialog(
             title =
                 when {
                     isImportMode -> "云端导入 .kdbx"

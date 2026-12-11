@@ -52,10 +52,11 @@ npm run test:docs                # 快速文档门禁
 - **模块结构**：`app` 是主应用（applicationId `xzynine.webdavpass`，autofill、biometric、Room（KSP）、CameraX/ZXing、KeePassJava2 在此或其下）；`webdav`、`checkupdates` 是 git 子模块（SSH URL `git@github.com:xzy-nine-common/...`，clone 需 `--recursive`，云同步与文件浏览 UI 由子模块提供，主应用只调用其组合）；`crypto`（含 JNI aes/argon2）、`database` 源自 Keepass2Android（`com.kunzisoft.keepass`）；`base`、`icon-pack`(+classic/material)、`text-drawable`、`token-images` 是工具与图标模块。
 - `RepositoriesMode.FAIL_ON_PROJECT_REPOS`：模块内禁止再声明 repository。
 - ABI splits 仅当任务名含 "Release" 时启用：`assembleRelease` 产出 armeabi-v7a/arm64-v8a/x86_64 + universal APK，`assembleDebug` 只产出 universal。
-- app 的 compileSdk 使用 AGP 9 新写法 `compileSdk { version = release(37) }`；minSdk 29 / targetSdk 37，源码/目标均为 Java 21（miuix-nav 以 JVM 21 编译，调用方须同版本；CI 均用 JDK 21）。
+- app 的 compileSdk 使用 AGP 9 新写法 `compileSdk { version = release(37) { minorApiLevel = 2 } }`（37.2 是 miuix 0.9.5 与 Compose 1.13.0 的 AAR 元数据下限）；minSdk 33（下限来自 `miuix-glass` 传递依赖的 `miuix-blur`）/ targetSdk 37，源码/目标均为 Java 21（miuix-nav 以 JVM 21 编译，调用方须同版本；CI 均用 JDK 21）。
 - **16KB 页面大小**：`crypto` 固定 NDK r29（`ndkVersion "29.0.14206865"`，r28 起默认 16KB 对齐）并在 `CMakeLists.txt` 追加 `-Wl,-z,max-page-size=16384`；app 侧 `packaging.jniLibs.useLegacyPackaging = false`。不要再降回 NDK r27 以下，否则 `libaes.so`/`libargon2.so` 会退回 4KB 对齐。
 - **Android 17 本地网络权限**：`webdav` 子模块清单声明 `ACCESS_LOCAL_NETWORK`，目标地址与授权判定见子模块 `LocalNetworkPermission`；宿主侧用 `ui/component/LocalNetworkPermissionGate.kt` 的 `rememberLocalNetworkPermissionGate()` 在访问局域网 WebDAV 前请求权限，同步失败类型为 `SyncFailureKind.LOCAL_NETWORK`。
 - **应用列表权限**（条目「应用」字段取包名、读应用名/图标，自动填充按包名匹配均依赖它）：app 清单声明 `QUERY_ALL_PACKAGES`（清单权限、无运行时弹窗，**不用** `<queries>` 方案）+ MIUI/澎湃的 `com.android.permission.GET_INSTALLED_APPS`；判定与授权入口在 `util/InstalledAppsProvider.kt`（`isAppListPermissionGranted` / `miuiQueryAppsPermission`）与引导页 `OnboardingScreen` 最后一页。应用列表获取器与选择器 UI 参考同级目录 `E:\GitHubCode\01Main\NotifyRelay\Android`（`AppListHelper`/`LocalAppsViewModel`/`LocalAppsContent`）。
+- **玻璃渲染**：`ui/glass/` 封装 `miuix-glass`，采样源恒为 null（取景会递归到栈溢出），玻璃形态只有外形与动效；设置入口「设置 → 外观」。
 - 代码格式化：`./gradlew ktlintFormat`（ktlint 插件，仅覆盖本仓库模块，不含 webdav/checkupdates 子模块；.gitattributes 统一行尾：存储 LF、检出 CRLF 不用手动处理）。
 
 ## 目录

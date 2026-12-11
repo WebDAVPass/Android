@@ -32,13 +32,11 @@ import github.xzynine.checkupdata.model.ReleaseInfo
 import github.xzynine.checkupdata.model.UpdateResult
 import github.xzynine.checkupdata.version.VersionRule
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Download
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzylib.base.util.ToastUtils
 import xzynine.WebDAVPass.Android.BuildConfig
 import xzynine.WebDAVPass.Android.R
@@ -47,6 +45,8 @@ import xzynine.WebDAVPass.Android.ui.Dialog.OpenSourceDrawer
 import xzynine.WebDAVPass.Android.ui.component.Preference
 import xzynine.WebDAVPass.Android.ui.component.PreferenceType
 import xzynine.WebDAVPass.Android.ui.component.SettingsTopAppBar
+import xzynine.WebDAVPass.Android.ui.glass.AppCard
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 关于页面。
@@ -105,7 +105,7 @@ fun AboutScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -163,7 +163,7 @@ fun AboutScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -207,7 +207,7 @@ fun AboutScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -323,7 +323,7 @@ private fun ChangelogDialog(
     releases: List<ReleaseInfo>?,
     onDismiss: () -> Unit,
 ) {
-    WindowDialog(
+    AppDialog(
         show = show,
         title = "更新日志",
         onDismissRequest = onDismiss,

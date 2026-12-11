@@ -61,10 +61,10 @@ import top.yukonga.miuix.kmp.icon.extended.Back
 import top.yukonga.miuix.kmp.icon.extended.Close
 import top.yukonga.miuix.kmp.icon.extended.Scan
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzylib.base.util.Logger
 import xzylib.base.util.ToastUtils
 import xzynine.WebDAVPass.Android.data.OtpTokenFactory
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.ui.viewmodel.TokenViewModel
 import xzynine.WebDAVPass.Android.util.TokenQRCodeDecoder
 import java.security.NoSuchAlgorithmException
@@ -336,7 +336,7 @@ fun ScanTokenScreen(
         }
     }
 
-    WindowDialog(
+    AppDialog(
         title = "手动输入密钥",
         summary = "请输入完整 otpauth:// 链接",
         show = showManualInput.value,

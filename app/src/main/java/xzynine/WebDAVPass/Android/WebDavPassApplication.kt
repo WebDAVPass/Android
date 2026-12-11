@@ -13,6 +13,7 @@ import xzynine.WebDAVPass.Android.autofillbridge.AppAutofillLogger
 import xzynine.WebDAVPass.Android.autofillbridge.AppAutofillPreferences
 import xzynine.WebDAVPass.Android.autofillbridge.AppAutofillSaveHandler
 import xzynine.WebDAVPass.Android.autofillbridge.AppAutofillUiTarget
+import xzynine.WebDAVPass.Android.ui.glass.AppGlassSettings
 import xzynine.WebDAVPass.Autofill.AutofillBridge
 import xzynine.WebDAVPass.Autofill.AutofillConfig
 
@@ -32,5 +33,7 @@ class WebDavPassApplication : Application() {
         )
         // 异步加载自动填充偏好缓存（加载完成前回落默认：主开关/内联/手动选择开启、提示保存开启）
         AppAutofillPreferences.loadAsync(this)
+        // 异步加载玻璃渲染设置（加载完成前回落默认：玻璃关闭、液态玻璃档位）
+        AppGlassSettings.loadAsync(this)
     }
 }

@@ -24,6 +24,7 @@ import top.yukonga.miuix.kmp.icon.extended.Scan
 import top.yukonga.miuix.kmp.nav.core.NavBackStack
 import top.yukonga.miuix.kmp.nav.core.NavDisplay
 import top.yukonga.miuix.kmp.nav.core.NavDisplayEffects
+import top.yukonga.miuix.kmp.nav.transition.NavTransitions
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.MiuixPopupHost
 import xzynine.WebDAVPass.Android.data.LibraryContext
@@ -85,7 +86,7 @@ fun LandscapeMainNavigation(
         )
 
         // 内容区域（三栏模式的中间/右侧 pane）：
-        // clipToBounds 防止转场图层越出 pane 覆盖导航栏；pane 位于屏幕中部，禁用屏幕圆角裁剪
+        // clipToBounds 防止转场图层越出 pane 覆盖导航栏；pane 位于屏幕中部，禁用屏幕圆角裁剪。
         Box(
             modifier =
                 Modifier
@@ -95,11 +96,15 @@ fun LandscapeMainNavigation(
         ) {
             NavDisplay(
                 backStack = backStack,
+                // 展开式转场：绑定 navTransitionSource 的组件展开为目标页，未绑定的回落到默认横向滑动
+                transition = NavTransitions.Expansion,
                 // 多栏模式：pane 边在屏幕中部，设备屏幕圆角只属于物理屏幕边缘，此处禁用
                 effects =
                     NavDisplayEffects(
                         cornerClipRadius = 0.dp,
                         dimAmount = 0f,
+                        backdropColor = MiuixTheme.colorScheme.background,
+                        blockInputDuringTransition = true,
                     ),
                 onBack = {
                     if (showCloudBindingDialog.value) {

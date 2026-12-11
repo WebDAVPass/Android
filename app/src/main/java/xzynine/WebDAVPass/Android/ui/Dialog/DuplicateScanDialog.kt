@@ -35,11 +35,11 @@ import top.yukonga.miuix.kmp.basic.RadioButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.data.DuplicateGroupInfo
 import xzynine.WebDAVPass.Android.data.MergeFieldKeys
 import xzynine.WebDAVPass.Android.data.maskIfSensitive
 import xzynine.WebDAVPass.Android.ui.component.MarqueeText
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 重复条目检测结果对话框。
@@ -71,7 +71,7 @@ fun DuplicateScanDialog(
         }
     }
 
-    WindowDialog(
+    AppDialog(
         title = "检测到 ${groups.size} 组重复条目",
         show = show,
         onDismissRequest = onDismiss,

@@ -22,6 +22,7 @@ import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.MiuixPopupHost
 import xzylib.base.util.ToastUtils
 import xzynine.WebDAVPass.Android.data.LibraryContext
 import xzynine.WebDAVPass.Android.ui.Screen.AboutScreen
+import xzynine.WebDAVPass.Android.ui.Screen.AppearanceSettingsScreen
 import xzynine.WebDAVPass.Android.ui.Screen.BackupSettingsContent
 import xzynine.WebDAVPass.Android.ui.Screen.DatabaseSettingsScreen
 import xzynine.WebDAVPass.Android.ui.Screen.FillerSettingsContent
@@ -177,6 +178,16 @@ fun NavEntryBuilder.addCommonMainEntries(
         Box(modifier = Modifier.fillMaxSize()) {
             DatabaseSettingsScreen(
                 viewModel = tokenViewModel,
+                onNavigateBack = {
+                    backStack.popOrAtRoot(onRootBack)
+                },
+            )
+            MiuixPopupHost()
+        }
+    }
+    entry<Route.AppearanceSettings> {
+        Box(modifier = Modifier.fillMaxSize()) {
+            AppearanceSettingsScreen(
                 onNavigateBack = {
                     backStack.popOrAtRoot(onRootBack)
                 },

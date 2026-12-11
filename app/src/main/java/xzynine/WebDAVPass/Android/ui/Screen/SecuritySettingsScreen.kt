@@ -33,7 +33,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import kotlinx.coroutines.delay
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Scaffold
@@ -48,6 +47,7 @@ import xzynine.WebDAVPass.Android.biometric.BiometricKeyStoreManager
 import xzynine.WebDAVPass.Android.ui.component.Preference
 import xzynine.WebDAVPass.Android.ui.component.PreferenceType
 import xzynine.WebDAVPass.Android.ui.component.SettingsTopAppBar
+import xzynine.WebDAVPass.Android.ui.glass.AppCard
 import xzynine.WebDAVPass.Android.ui.viewmodel.AutoUnlockViewModel
 import xzynine.WebDAVPass.Android.ui.viewmodel.TokenViewModel
 
@@ -211,7 +211,7 @@ fun SecuritySettingsContent(
             val isAutoUnlockEnabled = currentLib?.autoUnlockEnabled == true
             val isAutoUnlockInvalidated = currentLib?.autoUnlockInvalidated == true
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -265,7 +265,7 @@ fun SecuritySettingsContent(
             if (autoUnlockSwitchChecked) {
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Preference(
@@ -422,7 +422,7 @@ fun SecuritySettingsContent(
                         nowMillis = manualUnlockClockMillis,
                     )
 
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Preference(
@@ -459,7 +459,7 @@ fun SecuritySettingsContent(
                 val lockTimeoutValues = listOf(0, 1, 5, 15, 30, 60)
                 val lockTimeoutMinutes by viewModel.lockTimeoutMinutes.collectAsState()
                 val lockTimeoutIndex = lockTimeoutValues.indexOf(lockTimeoutMinutes).coerceAtLeast(0)
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Preference(
@@ -505,7 +505,7 @@ fun SecuritySettingsContent(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 val lockOnBackground by viewModel.lockOnBackground.collectAsState()
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Preference(
@@ -529,7 +529,7 @@ fun SecuritySettingsContent(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 val isSecureRecentsEnabled by viewModel.isSecureRecentsEnabled.collectAsState()
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Preference(

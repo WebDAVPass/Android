@@ -30,7 +30,6 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Delete
 import top.yukonga.miuix.kmp.icon.extended.Edit
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.data.AppPackageField.normalizeAppPackage
 import xzynine.WebDAVPass.Android.data.EditableAttachmentDraft
 import xzynine.WebDAVPass.Android.data.PasswordEntryEditDraft
@@ -39,6 +38,7 @@ import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
 import xzynine.WebDAVPass.Android.ui.component.EntryIcon
 import xzynine.WebDAVPass.Android.ui.component.OutlinedReadOnlyCard
 import xzynine.WebDAVPass.Android.ui.component.rememberAttachmentPicker
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.util.FileSizeLimits
 
 /**
@@ -101,7 +101,7 @@ fun PasswordEntryEditorDialog(
             attachments = attachments + EditableAttachmentDraft(name = name, data = data, isNew = true)
         }
 
-    WindowDialog(
+    AppDialog(
         title = title,
         show = show.value,
         onDismissRequest = onDismiss,

@@ -24,6 +24,9 @@ import top.yukonga.miuix.kmp.icon.extended.Scan
 import top.yukonga.miuix.kmp.icon.extended.Settings
 import top.yukonga.miuix.kmp.nav.core.NavBackStack
 import top.yukonga.miuix.kmp.nav.core.NavDisplay
+import top.yukonga.miuix.kmp.nav.core.NavDisplayEffects
+import top.yukonga.miuix.kmp.nav.transition.NavTransitions
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.MiuixPopupHost
 import xzynine.WebDAVPass.Android.data.LibraryContext
 import xzynine.WebDAVPass.Android.ui.Screen.HomeScreen
@@ -49,6 +52,13 @@ fun PortraitMainNavigation(
 ) {
     NavDisplay(
         backStack = backStack,
+        // 展开式转场：与横屏同一套 NavTransitions，转场期间屏蔽输入避免重复点击
+        transition = NavTransitions.Expansion,
+        effects =
+            NavDisplayEffects(
+                backdropColor = MiuixTheme.colorScheme.background,
+                blockInputDuringTransition = true,
+            ),
         onBack = {
             if (showCloudBindingDialog.value) {
                 showCloudBindingDialog.value = false

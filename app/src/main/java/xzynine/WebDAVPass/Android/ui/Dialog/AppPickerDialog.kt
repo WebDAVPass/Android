@@ -46,8 +46,8 @@ import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Settings
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzylib.base.util.IntentUtils
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.util.InstalledAppsProvider
 import xzynine.WebDAVPass.Android.util.InstalledAppsProvider.InstalledAppInfo
 
@@ -102,7 +102,7 @@ fun AppPickerDialog(
 
     val visibleApps = InstalledAppsProvider.filterInstalledApps(apps, query)
 
-    WindowDialog(
+    AppDialog(
         title = "选择应用",
         summary = "选择后自动写入包名，并为条目应用该应用的图标",
         show = show,

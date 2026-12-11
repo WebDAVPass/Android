@@ -46,8 +46,19 @@ val injectedVersionCode =
 
 android {
     namespace = "xzynine.WebDAVPass.Android"
+    // 37.2 是 miuix 0.9.5 与 androidx Compose 1.13.0 的 AAR 元数据下限
     compileSdk {
-        version = release(37)
+        version =
+            release(
+                libs.versions.compileSdk
+                    .get()
+                    .toInt(),
+            ) {
+                minorApiLevel =
+                    libs.versions.compileSdkMinor
+                        .get()
+                        .toInt()
+            }
     }
 
     // 从 local.properties 读取签名信息
@@ -69,7 +80,11 @@ android {
 
     defaultConfig {
         applicationId = "xzynine.webdavpass"
-        minSdk = 29
+        // 下限来自 miuix-glass 传递依赖的 miuix-blur（AAR 声明 minSdk 33）
+        minSdk =
+            libs.versions.minSdk
+                .get()
+                .toInt()
         targetSdk =
             libs.versions.targetSdk
                 .get()
@@ -186,6 +201,8 @@ dependencies {
     implementation(libs.compose.runtime.livedata)
     // 导航库依赖（miuix-nav，navigationevent 由其传递引入）
     implementation(libs.miuix.nav)
+    // 玻璃材质组件（传递引入 miuix-blur，minSdk 因此取 33）
+    implementation(libs.miuix.glass)
 
     // Coroutines 相关依赖
     implementation(libs.kotlinx.coroutines.core)

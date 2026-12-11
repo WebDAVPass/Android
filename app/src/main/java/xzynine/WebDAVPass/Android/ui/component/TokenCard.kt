@@ -409,13 +409,13 @@ private fun CountdownDisplay(
         modifier = Modifier.size(56.dp),
         contentAlignment = Alignment.Center,
     ) {
+        // 0.9.5 起指示器按自身尺寸计算圆心，尺寸须由 size 参数与修饰符同时给出；
+        // 旧版的 offset 位移是为补偿按默认 30dp 计算圆心，现已不需要
         CircularProgressIndicator(
             progress = progress,
-            modifier =
-                Modifier
-                    .size(56.dp)
-                    .offset(x = 14.dp, y = 14.dp),
+            modifier = Modifier.size(56.dp),
             strokeWidth = 4.dp,
+            size = 56.dp,
             colors =
                 ProgressIndicatorDefaults.progressIndicatorColors(
                     foregroundColor = if (remainingTime <= 5) MiuixTheme.colorScheme.error else MiuixTheme.colorScheme.primary,

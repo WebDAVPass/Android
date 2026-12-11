@@ -37,7 +37,6 @@ import androidx.fragment.app.FragmentActivity
 import kotlinx.coroutines.delay
 import top.yukonga.miuix.kmp.nav.core.rememberNavBackStack
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
 import xzylib.base.util.ToastUtils
 import xzynine.WebDAVPass.Android.theme.AppTheme
 import xzynine.WebDAVPass.Android.theme.SetupSystemBars
@@ -47,6 +46,8 @@ import xzynine.WebDAVPass.Android.ui.Dialog.ScanTokenScreen
 import xzynine.WebDAVPass.Android.ui.Screen.OnboardingScreen
 import xzynine.WebDAVPass.Android.ui.Screen.isOnboardingCompleted
 import xzynine.WebDAVPass.Android.ui.component.CategoryNavigationItem
+import xzynine.WebDAVPass.Android.ui.glass.AppBottomSheet
+import xzynine.WebDAVPass.Android.ui.glass.AppGlassHost
 import xzynine.WebDAVPass.Android.ui.navigation.LocalNavigator
 import xzynine.WebDAVPass.Android.ui.navigation.Route
 import xzynine.WebDAVPass.Android.ui.navigation.push
@@ -254,130 +255,132 @@ fun MainScreen() {
 
     var lastExitPressTime by remember { mutableLongStateOf(0L) }
 
-    CompositionLocalProvider(LocalNavigator provides backStack) {
-        // 栈底返回拦截（NavDisplay 对栈底返回事件不消费，会直接传给系统导致退出）：
-        // 栈顶为任一非主页 tab（横屏的单页 tab 栈）→ 先回主页 tab；
-        // 已在主页 tab 且横屏右侧详情为空 → 双击返回才退出。
-        BackHandler(
-            enabled =
-                backStack.size == 1 &&
-                    backStack.lastOrNull() !is Route.Welcome &&
-                    backStack.lastOrNull() !is Route.Locked &&
-                    !showScanBottomSheet.value &&
-                    !showCloudBindingDialog.value,
-        ) {
-            if (selectedEntryId != null) {
-                selectedEntryId = null
-                return@BackHandler
-            }
-            if (isAtHomeTab(backStack.lastOrNull() as? Route)) {
-                val now = SystemClock.uptimeMillis()
-                if (now - lastExitPressTime < EXIT_BACK_THRESHOLD_MS) {
-                    (context as? Activity)?.finish()
-                } else {
-                    lastExitPressTime = now
-                    ToastUtils.showShortToast(context, "再次返回以退出")
+    AppGlassHost {
+        CompositionLocalProvider(LocalNavigator provides backStack) {
+            // 栈底返回拦截（NavDisplay 对栈底返回事件不消费，会直接传给系统导致退出）：
+            // 栈顶为任一非主页 tab（横屏的单页 tab 栈）→ 先回主页 tab；
+            // 已在主页 tab 且横屏右侧详情为空 → 双击返回才退出。
+            BackHandler(
+                enabled =
+                    backStack.size == 1 &&
+                        backStack.lastOrNull() !is Route.Welcome &&
+                        backStack.lastOrNull() !is Route.Locked &&
+                        !showScanBottomSheet.value &&
+                        !showCloudBindingDialog.value,
+            ) {
+                if (selectedEntryId != null) {
+                    selectedEntryId = null
+                    return@BackHandler
                 }
-            } else {
-                navigateHomeTab()
-            }
-        }
-        // 全局触摸监听：任何触摸操作都重置无操作超时计时
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .pointerInput(Unit) {
-                        awaitEachGesture {
-                            awaitFirstDown()
-                            lastActivityAt.set(System.currentTimeMillis())
-                        }
-                    },
-        ) {
-            if (onboardingCompleted.value == null) {
-                // 引导状态读取中：空白占位，不渲染路由
-            } else if (showOnboarding) {
-                OnboardingScreen(
-                    onFinish = {
-                        showOnboarding = false
-                    },
-                )
-            } else if (isLandscapeWideScreen && backStack.lastOrNull() !is Route.Welcome && backStack.lastOrNull() !is Route.Locked) {
-                // 横屏三栏布局（欢迎页/锁定页不使用三栏）
-                LandscapeMainNavigation(
-                    backStack = backStack,
-                    tokenViewModel = tokenViewModel,
-                    currentLibrary = currentLibrary,
-                    onNavigationItemSelected = handleNavigationItemSelected,
-                    onRootBack = navigateHomeTab,
-                    railExpanded = configuration.screenWidthDp >= 1200,
-                    selectedEntryId = selectedEntryId,
-                    onSelectedEntryIdChange = { selectedEntryId = it },
-                    showWelcome = showWelcomeState,
-                    showCloudBindingDialog = showCloudBindingDialog,
-                    showScanBottomSheet = showScanBottomSheet,
-                )
-            } else {
-                // 竖屏单栏布局
-                PortraitMainNavigation(
-                    backStack = backStack,
-                    tokenViewModel = tokenViewModel,
-                    currentLibrary = currentLibrary,
-                    showWelcome = showWelcomeState,
-                    showCloudBindingDialog = showCloudBindingDialog,
-                    showScanBottomSheet = showScanBottomSheet,
-                )
-            }
-        }
-    }
-
-    if (showCloudBindingDialog.value) {
-        CloudLibraryDialog(
-            tokenViewModel = tokenViewModel,
-            mode = CloudMode.BIND,
-            initialLibraryContext = currentLibrary,
-            onDismiss = {
-                showCloudBindingDialog.value = false
-            },
-            onSelected = { library, _ ->
-                val saved = tokenViewModel.libraryViewModel.bindCurrentLibraryToCloud(library)
-                if (saved) {
-                    ToastUtils.showShortToast(context, "当前库云端绑定已保存")
-                    showCloudBindingDialog.value = false
+                if (isAtHomeTab(backStack.lastOrNull() as? Route)) {
+                    val now = SystemClock.uptimeMillis()
+                    if (now - lastExitPressTime < EXIT_BACK_THRESHOLD_MS) {
+                        (context as? Activity)?.finish()
+                    } else {
+                        lastExitPressTime = now
+                        ToastUtils.showShortToast(context, "再次返回以退出")
+                    }
                 } else {
-                    ToastUtils.showShortToast(context, "保存失败，请重新选择当前库")
+                    navigateHomeTab()
                 }
-            },
-        )
-    }
-
-    if (!showWelcome) {
-        WindowBottomSheet(
-            show = showScanBottomSheet.value,
-            title = "扫描二维码",
-            onDismissRequest = {
-                showScanBottomSheet.value = false
-            },
-            content = {
-                Box(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .height(500.dp),
-                ) {
-                    ScanTokenScreen(
-                        tokenViewModel = tokenViewModel,
-                        onTokenScanned = { entryId ->
-                            // 关闭扫码面板并直接进入新条目详情页，由用户完成对码
-                            showScanBottomSheet.value = false
-                            backStack.push(Route.PasswordEntryDetail(entryId))
+            }
+            // 全局触摸监听：任何触摸操作都重置无操作超时计时
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .pointerInput(Unit) {
+                            awaitEachGesture {
+                                awaitFirstDown()
+                                lastActivityAt.set(System.currentTimeMillis())
+                            }
                         },
-                        onDismiss = {
-                            showScanBottomSheet.value = false
+            ) {
+                if (onboardingCompleted.value == null) {
+                    // 引导状态读取中：空白占位，不渲染路由
+                } else if (showOnboarding) {
+                    OnboardingScreen(
+                        onFinish = {
+                            showOnboarding = false
                         },
                     )
+                } else if (isLandscapeWideScreen && backStack.lastOrNull() !is Route.Welcome && backStack.lastOrNull() !is Route.Locked) {
+                    // 横屏三栏布局（欢迎页/锁定页不使用三栏）
+                    LandscapeMainNavigation(
+                        backStack = backStack,
+                        tokenViewModel = tokenViewModel,
+                        currentLibrary = currentLibrary,
+                        onNavigationItemSelected = handleNavigationItemSelected,
+                        onRootBack = navigateHomeTab,
+                        railExpanded = configuration.screenWidthDp >= 1200,
+                        selectedEntryId = selectedEntryId,
+                        onSelectedEntryIdChange = { selectedEntryId = it },
+                        showWelcome = showWelcomeState,
+                        showCloudBindingDialog = showCloudBindingDialog,
+                        showScanBottomSheet = showScanBottomSheet,
+                    )
+                } else {
+                    // 竖屏单栏布局
+                    PortraitMainNavigation(
+                        backStack = backStack,
+                        tokenViewModel = tokenViewModel,
+                        currentLibrary = currentLibrary,
+                        showWelcome = showWelcomeState,
+                        showCloudBindingDialog = showCloudBindingDialog,
+                        showScanBottomSheet = showScanBottomSheet,
+                    )
                 }
-            },
-        )
+            }
+        }
+
+        if (showCloudBindingDialog.value) {
+            CloudLibraryDialog(
+                tokenViewModel = tokenViewModel,
+                mode = CloudMode.BIND,
+                initialLibraryContext = currentLibrary,
+                onDismiss = {
+                    showCloudBindingDialog.value = false
+                },
+                onSelected = { library, _ ->
+                    val saved = tokenViewModel.libraryViewModel.bindCurrentLibraryToCloud(library)
+                    if (saved) {
+                        ToastUtils.showShortToast(context, "当前库云端绑定已保存")
+                        showCloudBindingDialog.value = false
+                    } else {
+                        ToastUtils.showShortToast(context, "保存失败，请重新选择当前库")
+                    }
+                },
+            )
+        }
+
+        if (!showWelcome) {
+            AppBottomSheet(
+                show = showScanBottomSheet.value,
+                title = "扫描二维码",
+                onDismissRequest = {
+                    showScanBottomSheet.value = false
+                },
+                content = {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .height(500.dp),
+                    ) {
+                        ScanTokenScreen(
+                            tokenViewModel = tokenViewModel,
+                            onTokenScanned = { entryId ->
+                                // 关闭扫码面板并直接进入新条目详情页，由用户完成对码
+                                showScanBottomSheet.value = false
+                                backStack.push(Route.PasswordEntryDetail(entryId))
+                            },
+                            onDismiss = {
+                                showScanBottomSheet.value = false
+                            },
+                        )
+                    }
+                },
+            )
+        }
     }
 }

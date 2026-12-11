@@ -34,12 +34,12 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.data.DuplicateEntryInfo
 import xzynine.WebDAVPass.Android.data.MergeFieldKeys
 import xzynine.WebDAVPass.Android.data.maskIfSensitive
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
 import xzynine.WebDAVPass.Android.ui.component.MarqueeText
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 重复条目合并编辑器。
@@ -103,7 +103,7 @@ fun EntryMergeDialog(
             names.toList()
         }
 
-    WindowDialog(
+    AppDialog(
         title = "合并重复条目",
         show = show,
         onDismissRequest = onDismiss,
@@ -341,7 +341,7 @@ private fun FieldSourcePickerDialog(
     // 密码组是否显示明文（按值记录）
     val revealedValues = remember { mutableStateMapOf<String, Boolean>() }
     val isPassword = fieldKey == MergeFieldKeys.PASSWORD
-    WindowDialog(
+    AppDialog(
         title = title,
         show = true,
         onDismissRequest = onDismiss,

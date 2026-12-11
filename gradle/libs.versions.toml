@@ -5,7 +5,7 @@
 # 修改此文件时请同步修改另一个，避免两边再次漂移。
 # ============================================================================
 agp = "9.4.0"
-kotlin = "2.4.20"
+kotlin = "2.4.21"
 ksp = "2.3.12"
 coreKtx = "1.19.0"
 junit = "4.13.2"
@@ -13,24 +13,27 @@ junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 appcompat = "1.8.0"
 material = "1.14.0"
-# miuix 0.9.4-rc01：两项目取高者；且 miuix-nav-android 仅在该版本发布
-miuix = "0.9.4-rc01"
+# miuix 0.9.5-rc02：与 NotifyRelay 同版本；玻璃材质 miuix-glass 自该版本发布
+miuix = "0.9.5-rc02"
 okhttp = "5.5.0"
 jsoup = "1.23.2"
 hutool = "5.8.47"
 gson = "2.14.0"
 semver = "3.1.0"
 compileSdk = "37"
+# miuix 0.9.5 与 androidx Compose 1.13.0 的 AAR 元数据要求编译期 API 37.2；主次版本分开取值
+compileSdkMinor = "2"
 targetSdk = "37"
-minSdk = "29"
+# 下限来自 miuix-glass 传递依赖的 miuix-blur（AAR 声明 minSdk 33）
+minSdk = "33"
 
-# Compose 相关版本（与 Notify-Relay 统一：compose 1.12.1 / material3 1.4.0）
-composeUi = "1.12.1"
-composeMaterial3 = "1.4.0"
+# Compose 相关版本（与 NotifyRelay 统一：compose 1.13.0 / material3 1.5.0）
+composeUi = "1.13.0"
+composeMaterial3 = "1.5.0"
 activityCompose = "1.13.0"
-composeRuntime = "1.12.1"
-composeFoundation = "1.12.1"
-composeRuntimeLivedata = "1.12.1"
+composeRuntime = "1.13.0"
+composeFoundation = "1.13.0"
+composeRuntimeLivedata = "1.13.0"
 # material-icons-extended 上游自 1.7.8 起停更，不随 compose 升级
 materialIconsExtended = "1.7.8"
 kotlinxCoroutinesCore = "1.11.0"
@@ -79,6 +82,9 @@ miuix-preference = { module = "top.yukonga.miuix.kmp:miuix-preference", version.
 
 # Navigation 相关库
 miuix-nav = { module = "top.yukonga.miuix.kmp:miuix-nav-android", version.ref = "miuix" }
+
+# 玻璃材质组件（OS4 玻璃卡片、弹窗与抽屉）。传递引入 miuix-blur，其 AAR 要求 minSdk 33
+miuix-glass = { module = "top.yukonga.miuix.kmp:miuix-glass-android", version.ref = "miuix" }
 
 # Room 数据库相关库
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }

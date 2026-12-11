@@ -67,8 +67,8 @@ import top.yukonga.miuix.kmp.icon.extended.Notes
 import top.yukonga.miuix.kmp.icon.extended.Tune
 import top.yukonga.miuix.kmp.menu.WindowIconDropdownMenu
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
 import xzynine.WebDAVPass.Android.BuildConfig
+import xzynine.WebDAVPass.Android.ui.glass.AppBottomSheet
 import java.text.Collator
 
 /**
@@ -373,7 +373,7 @@ fun WebDavFileBrowserDialog(
         loadDirectory(initialDirectory)
     }
 
-    WindowBottomSheet(
+    AppBottomSheet(
         show = true,
         title = title,
         onDismissRequest = onDismiss,

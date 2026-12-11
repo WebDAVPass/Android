@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.Button
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
@@ -51,6 +50,7 @@ import xzynine.WebDAVPass.Android.ui.Dialog.PasswordInputDialog
 import xzynine.WebDAVPass.Android.ui.component.Preference
 import xzynine.WebDAVPass.Android.ui.component.PreferenceType
 import xzynine.WebDAVPass.Android.ui.component.SettingsTopAppBar
+import xzynine.WebDAVPass.Android.ui.glass.AppCard
 import xzynine.WebDAVPass.Android.ui.viewmodel.TokenViewModel
 import xzynine.WebDAVPass.Android.util.BoundedIo
 import xzynine.WebDAVPass.Android.util.FileSizeLimits
@@ -259,7 +259,7 @@ fun DatabaseSettingsScreen(
                     .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(
@@ -388,7 +388,7 @@ fun DatabaseSettingsScreen(
             }
 
             if (!loading) {
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(
@@ -476,7 +476,7 @@ fun DatabaseSettingsScreen(
             }
 
             if (!loading) {
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Preference(
@@ -498,7 +498,7 @@ fun DatabaseSettingsScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Card(
+                AppCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Preference(

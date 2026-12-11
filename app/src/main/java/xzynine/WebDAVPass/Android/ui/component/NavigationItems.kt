@@ -1,19 +1,29 @@
 package xzynine.WebDAVPass.Android.ui.component
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.NavigationRail
 import top.yukonga.miuix.kmp.basic.NavigationRailItem
 import top.yukonga.miuix.kmp.basic.rememberNavigationRailState
+import top.yukonga.miuix.kmp.glass.glassPanel
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Delete
 import top.yukonga.miuix.kmp.icon.extended.ListView
 import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.icon.extended.Recent
 import top.yukonga.miuix.kmp.icon.extended.Settings
+import top.yukonga.miuix.kmp.material.GlassShape
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import xzynine.WebDAVPass.Android.ui.glass.AppGlass
+import xzynine.WebDAVPass.Android.ui.glass.material
+import xzynine.WebDAVPass.Android.ui.glass.style
 import xzynine.WebDAVPass.Android.ui.navigation.Route
 import xzynine.WebDAVPass.Android.ui.viewmodel.PasswordListMode
 
@@ -54,6 +64,7 @@ fun categoryNavigationItemOf(route: Route?): CategoryNavigationItem? =
         Route.SecuritySettings,
         Route.BackupSettings,
         Route.About,
+        Route.AppearanceSettings,
         -> CategoryNavigationItem.SETTINGS
         Route.Welcome,
         Route.Locked,
@@ -64,6 +75,9 @@ fun categoryNavigationItemOf(route: Route?): CategoryNavigationItem? =
 
 /**
  * 横屏侧边导航栏
+ *
+ * 玻璃渲染开启时，侧栏底色替换为玻璃面板；面板不取景页面内容，材质走不透明回退，
+ * 只保留半透明填充与受光边缘。关闭时保持主题背景。
  *
  * @param header 顶部区域内容（如库名、设置入口），不占用内容区高度
  */
@@ -93,10 +107,32 @@ fun AppNavigationRail(
         }
     }
 
+    val appearance = AppGlass.LocalAppearance.current
+    val isDark = MiuixTheme.colorScheme.background.luminance() < 0.5f
+    // 未开启玻璃时不加修饰符，沿用主题底色
+    val glassModifier =
+        if (AppGlass.LocalEnabled.current) {
+            Modifier.glassPanel(
+                backdrop = AppGlass.LocalBackdrop.current,
+                shape = GlassShape(0.dp),
+                style = appearance.style(isDark),
+                material = appearance.material(),
+                stroke = null,
+                shadow = null,
+                shading = false,
+                fallback =
+                    Modifier
+                        .clip(GlassShape(0.dp))
+                        .background(MiuixTheme.colorScheme.background.copy(alpha = 0.72f)),
+            )
+        } else {
+            Modifier
+        }
+
     NavigationRail(
         state = railState,
         header = header,
-        modifier = modifier,
+        modifier = modifier.then(glassModifier),
     ) {
         CategoryNavigationItem.entries.forEachIndexed { index, item ->
             NavigationRailItem(

@@ -25,9 +25,9 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Folder
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.data.GroupNodeInfo
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 分组选择对话框（用于移动/复制的目标分组选择）。
@@ -55,7 +55,7 @@ fun GroupPickerDialog(
         }
     }
 
-    WindowDialog(
+    AppDialog(
         title = title,
         show = show,
         onDismissRequest = onDismiss,

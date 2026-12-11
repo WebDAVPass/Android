@@ -27,9 +27,9 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.data.LegacyAutofillUrl
 import xzynine.WebDAVPass.Android.ui.component.MarqueeText
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 旧版自动填充污染条目转换对话框。
@@ -53,7 +53,7 @@ fun LegacyAutofillConvertDialog(
         }
     }
 
-    WindowDialog(
+    AppDialog(
         title = "发现 ${candidates.size} 条可修复条目",
         show = show,
         onDismissRequest = onDismiss,

@@ -28,6 +28,9 @@ sealed interface Route : NavKey {
     data object About : Route
 
     @Serializable
+    data object AppearanceSettings : Route
+
+    @Serializable
     data object Welcome : Route
 
     @Serializable

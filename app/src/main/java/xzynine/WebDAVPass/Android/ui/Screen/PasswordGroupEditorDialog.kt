@@ -14,7 +14,7 @@ import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Close
 import top.yukonga.miuix.kmp.icon.extended.Ok
-import top.yukonga.miuix.kmp.window.WindowDialog
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 分组编辑对话框（用于新增与编辑）。
@@ -30,7 +30,7 @@ fun PasswordGroupEditorDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    WindowDialog(
+    AppDialog(
         title = title,
         show = show.value,
         onDismissRequest = onDismiss,

@@ -2,8 +2,8 @@ package xzynine.WebDAVPass.Android.ui.Dialog
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 通用确认对话框
@@ -27,7 +27,7 @@ fun ConfirmationDialog(
     onConfirm: () -> Unit,
     dismissButtonText: String = "取消",
 ) {
-    WindowDialog(
+    AppDialog(
         title = title,
         summary = summary,
         show = show.value,

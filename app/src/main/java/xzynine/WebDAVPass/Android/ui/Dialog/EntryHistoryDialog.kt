@@ -23,9 +23,9 @@ import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.data.EntryHistoryInfo
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.util.LocalTimeFormatter
 
 /**
@@ -48,7 +48,7 @@ fun EntryHistoryDialog(
 ) {
     var pendingRestore by remember { mutableStateOf<EntryHistoryInfo?>(null) }
 
-    WindowDialog(
+    AppDialog(
         title = "历史记录",
         show = show.value,
         onDismissRequest = {

@@ -35,8 +35,8 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Delete
 import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.util.BoundedIo
 import xzynine.WebDAVPass.Android.util.FileSizeLimits
 import xzynine.WebDAVPass.Android.util.PasswordStrength
@@ -110,7 +110,7 @@ fun CreateMasterPasswordDialog(
             }
         }
 
-    WindowDialog(
+    AppDialog(
         title = if (mode == CreateMode.LOCAL) "本地新建：设置主密码" else "云端新建：设置主密码",
         summary = "主密码用于解锁 .kdbx 数据库，可另选密钥文件增强安全性",
         show = show.value,

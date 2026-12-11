@@ -13,7 +13,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.icon.MiuixIcons
@@ -23,10 +22,12 @@ import top.yukonga.miuix.kmp.icon.extended.Info
 import top.yukonga.miuix.kmp.icon.extended.Lock
 import top.yukonga.miuix.kmp.icon.extended.Months
 import top.yukonga.miuix.kmp.icon.extended.Settings
+import top.yukonga.miuix.kmp.icon.extended.Tune
 import xzynine.WebDAVPass.Android.data.LibrarySourceType
 import xzynine.WebDAVPass.Android.ui.component.Preference
 import xzynine.WebDAVPass.Android.ui.component.PreferenceType
 import xzynine.WebDAVPass.Android.ui.component.SettingsTopAppBar
+import xzynine.WebDAVPass.Android.ui.glass.AppCard
 import xzynine.WebDAVPass.Android.ui.navigation.LocalNavigator
 import xzynine.WebDAVPass.Android.ui.navigation.Route
 import xzynine.WebDAVPass.Android.ui.viewmodel.TokenViewModel
@@ -123,7 +124,7 @@ fun SettingsScreen(
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState()),
         ) {
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -144,7 +145,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -165,7 +166,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -186,7 +187,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -207,7 +208,28 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Preference(
+                    type = PreferenceType.Arrow,
+                    title = "外观",
+                    summary = "玻璃渲染、材质档位与模糊强度",
+                    startAction = {
+                        Icon(
+                            modifier = Modifier.padding(end = 16.dp),
+                            imageVector = MiuixIcons.Tune,
+                            contentDescription = "外观",
+                        )
+                    },
+                    onClick = { navigator.add(Route.AppearanceSettings) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -228,7 +250,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(

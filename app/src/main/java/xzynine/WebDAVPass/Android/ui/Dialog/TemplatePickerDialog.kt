@@ -26,8 +26,8 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.PressFeedbackType
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.ui.component.EntryIcon
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 模板选择对话框（新建条目的第一步）。
@@ -57,7 +57,7 @@ fun TemplatePickerDialog(
             }
         }
 
-    WindowDialog(
+    AppDialog(
         title = "新建条目",
         summary = "先选择模板，再填写条目内容",
         show = show,

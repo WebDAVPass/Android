@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 
 /**
  * 通用主密码输入对话框（用于合并库等需验证文件密码的场景）。
@@ -52,7 +52,7 @@ fun PasswordInputDialog(
         }
     }
 
-    WindowDialog(
+    AppDialog(
         title = title,
         summary = summary,
         show = show,

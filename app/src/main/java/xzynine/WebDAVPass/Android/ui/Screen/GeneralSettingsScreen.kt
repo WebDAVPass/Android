@@ -21,20 +21,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.Edit
 import top.yukonga.miuix.kmp.icon.extended.GridView
-import top.yukonga.miuix.kmp.window.WindowDialog
 import xzynine.WebDAVPass.Android.autofillbridge.AppAutofillPreferences
 import xzynine.WebDAVPass.Android.autofillbridge.parseBlocklist
 import xzynine.WebDAVPass.Android.ui.component.DialogActionRow
 import xzynine.WebDAVPass.Android.ui.component.Preference
 import xzynine.WebDAVPass.Android.ui.component.PreferenceType
 import xzynine.WebDAVPass.Android.ui.component.SettingsTopAppBar
+import xzynine.WebDAVPass.Android.ui.glass.AppCard
+import xzynine.WebDAVPass.Android.ui.glass.AppDialog
 import xzynine.WebDAVPass.Android.ui.viewmodel.TokenViewModel
 import xzynine.WebDAVPass.Autofill.core.KeeAutofillService
 
@@ -83,7 +83,7 @@ fun FillerSettingsContent(
                     .padding(16.dp)
                     .verticalScroll(rememberScrollState()),
         ) {
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -133,7 +133,7 @@ fun FillerSettingsContent(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -208,7 +208,7 @@ fun FillerSettingsContent(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Card(
+            AppCard(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Preference(
@@ -273,7 +273,7 @@ private fun BlocklistDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    WindowDialog(
+    AppDialog(
         title = title,
         show = true,
         onDismissRequest = onDismiss,
